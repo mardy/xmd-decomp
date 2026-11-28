@@ -982,10 +982,11 @@ static void calc_obj_horizon(KPADInsideStatus* kp) {
     kp->obj_horizon.y = kp->sec_nrm_hori.y * vx - kp->sec_nrm_hori.x * vy;
 }
 
+static const f32 dpd_scale = 2.0f / (f32)KPAD_DPD_RESO_WX;
+static const f32 dpd_cx = (f32)(KPAD_DPD_RESO_WX - 1) / (f32)KPAD_DPD_RESO_WX;
+static const f32 dpd_cy = (f32)(KPAD_DPD_RESO_WY - 1) / (f32)KPAD_DPD_RESO_WX;
+
 static void get_kobj(KPADInsideStatus* kp, DPDObject* wobj_p) {
-    const f32 dpd_scale = 2.0f / (f32)KPAD_DPD_RESO_WX;
-    const f32 dpd_cx = (f32)(KPAD_DPD_RESO_WX - 1) / (f32)KPAD_DPD_RESO_WX;
-    const f32 dpd_cy = (f32)(KPAD_DPD_RESO_WY - 1) / (f32)KPAD_DPD_RESO_WX;
 
     KPADObject* kobj_p;
 

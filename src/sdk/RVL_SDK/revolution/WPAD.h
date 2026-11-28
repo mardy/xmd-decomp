@@ -5,8 +5,8 @@
  * headers
  */
 
-#include <revolution/WPAD/WPAD.h>
-#include <revolution/WPAD/WPADMem.h>
+#include <revolution/wpad/WPAD.h>
+#include <revolution/wpad/WPADMem.h>
 
 // i don't think this was public? so commented out
 // #include <revolution/WPAD/WUD.h>

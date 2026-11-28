@@ -1,9 +1,9 @@
 #ifndef _REVOLUTION_KPAD_PRIVATE_H_
 #define _REVOLUTION_KPAD_PRIVATE_H_
 
-#include "revolution/mtx.h"
+#include "revolution/MTX.h"
 #include "revolution/types.h"
-#include "revolution/wpad.h"
+#include "revolution/WPAD.h"
 
 #ifdef __cplusplus
 extern "C" {

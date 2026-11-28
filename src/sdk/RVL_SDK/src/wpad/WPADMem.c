@@ -1,4 +1,4 @@
-#include <revolution/WPAD/WPADMem.h>
+#include <revolution/wpad/WPADMem.h>
 #include "WPADMem.h"
 
 /*******************************************************************************

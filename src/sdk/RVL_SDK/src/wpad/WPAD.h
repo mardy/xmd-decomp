@@ -213,7 +213,7 @@ struct WPADCmdQueue {
     u32 length; // size 0x04, offset 0x08
 }; // size 0x0c
 
-struct WPADMplsCalibration {
+typedef struct WPADMplsCalibration {
     f32 pitchZero; // size 0x04, offset 0x00
     f32 pitchScale; // size 0x04, offset 0x04
 
@@ -224,7 +224,7 @@ struct WPADMplsCalibration {
     f32 rollScale; // size 0x04, offset 0x14
 
     s32 degrees; // size 0x04, offset 0x18
-}; // size 0x1c
+} WPADMplsCalibration; // size 0x1c
 
 struct WPADDevConfig {
     DPDObject dpd[WPAD_DPD_MAX_OBJECTS]; // size 0x20, offset 0x00

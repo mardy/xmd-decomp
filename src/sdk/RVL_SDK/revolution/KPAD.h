@@ -38,6 +38,8 @@ extern "C" {
 
 #define KPAD_RING_BUFS 16
 
+typedef WPADChannel KPADChannel;
+
 typedef struct Vec2 {
     f32 x, y;
 } Vec2;
@@ -259,10 +261,10 @@ s32 WPADiControlMpls(s32 chan, u8 mode, WPADCallback callback);
 
 BOOL KMPLSIsInit(void);
 void KMPLSShutdown(void);
-void KMPLSSetKpadRingBuffer(s32 chan, KPADUnifiedWpadStatus* ringBuf, KPADUnifiedWpadStatus* ringBufEx, u32 ringBufExLen);
+void KMPLSSetKpadRingBuffer(KPADChannel chan, KPADUnifiedWpadStatus* ringBuf, KPADUnifiedWpadStatus* ringBufEx, u32 ringBufExLen);
 void KMPLSSetSamplingCallback(KPADMplsSamplingCallback callback);
-void KMPLSRead(s32 chan, KPADMPStatus* mpStatus, s32 idx, s32 count, KPADStatus* raw, f64 dt);
-void KMPLSGetZeroDriftParam(s32 chan, f32* radius, s32* count, f32* power);
+void KMPLSRead(KPADChannel chan, KPADMPStatus* mpStatus, s32 idx, s32 count, KPADStatus* raw, f64 dt);
+void KMPLSGetZeroDriftParam(KPADChannel chan, f32* radius, s32* count, f32* power);
 
 extern KPADMPDir e_dir;
 

@@ -54,8 +54,16 @@ sdk/RVL_SDK/src/wpad/WPADEncrypt.c:
 sdk/RVL_SDK/src/wpad/WPADMem.c:
 	.text       start:0x802FF9D0 end:0x802FFAD4
 
+sdk/RVL_SDK/src/wpad/WUD.c:
+	.text       start:0x80300350 end:0x80305A24
+	.data       start:0x80789B10 end:0x80789E58
+	.sdata      start:0x807CD3E8 end:0x807CD3F8
+	.sbss       start:0x807D1F78 end:0x807D1FB0
+	.sdata2     start:0x807D63B0 end:0x807D63B8
+	.bss        start:0x80816720 end:0x808188C8
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x802FFAE0 end:0x803334A0
+	.text       start:0x80305A30 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

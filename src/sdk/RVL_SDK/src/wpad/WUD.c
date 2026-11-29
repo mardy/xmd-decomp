@@ -402,196 +402,36 @@ static byte_t _wudWiiRemoteDescriptor[] = {
 static byte_t _wudSuperPeekPokeCmd[] = { 0x05, 0x00, 0x9a, 0x0e, 0x00,
                                          0x01, 0x00, 0x00, 0x00 };
 
-static byte_t _wudPatchData[] = { 0x70,
-                                  0x99,
-                                  0x08,
-                                  0x00, // address (little-endian)
-                                  0xb4,
-                                  0x00,
-                                  0x00,
-                                  0x00, // size (little-endian)
+static byte_t _wudPatchData[] = {
+    0x70, 0x99, 0x08, 0x00, // address (little-endian)
+    0xb4, 0x00, 0x00, 0x00, // size (little-endian)
 
-                                  // data
-                                  0x88,
-                                  0x43,
-                                  0xd1,
-                                  0x07,
-                                  0x09,
-                                  0x0c,
-                                  0x08,
-                                  0x43,
-                                  0xa0,
-                                  0x62,
-                                  0x19,
-                                  0x23,
-                                  0xdb,
-                                  0x01,
-                                  0x33,
-                                  0x80,
-                                  0x7c,
-                                  0xf7,
-                                  0x88,
-                                  0xf8,
-                                  0x28,
-                                  0x76,
-                                  0x80,
-                                  0xf7,
-                                  0x17,
-                                  0xff,
-                                  0x43,
-                                  0x78,
-                                  0xeb,
-                                  0x70,
-                                  0x19,
-                                  0x23,
-                                  0xdb,
-                                  0x01,
-                                  0x33,
-                                  0x87,
-                                  0x7c,
-                                  0xf7,
-                                  0xbc,
-                                  0xfb,
-                                  0x0b,
-                                  0x60,
-                                  0xa3,
-                                  0x7b,
-                                  0x01,
-                                  0x49,
-                                  0x0b,
-                                  0x60,
-                                  0x90,
-                                  0xf7,
-                                  0x96,
-                                  0xfb,
-                                  0xd8,
-                                  0x1d,
-                                  0x08,
-                                  0x00,
-                                  0x00,
-                                  0xf0,
-                                  0x04,
-                                  0xf8,
-                                  0x00,
-                                  0x23,
-                                  0x79,
-                                  0xf7,
-                                  0xe3,
-                                  0xfa,
-                                  0x00,
-                                  0x00,
-                                  0x00,
-                                  0xb5,
-                                  0x00,
-                                  0x23,
-                                  0x11,
-                                  0x49,
-                                  0x0b,
-                                  0x60,
-                                  0x1d,
-                                  0x21,
-                                  0xc9,
-                                  0x03,
-                                  0x0b,
-                                  0x60,
-                                  0x7d,
-                                  0x20,
-                                  0x80,
-                                  0x01,
-                                  0x01,
-                                  0x38,
-                                  0xfd,
-                                  0xd1,
-                                  0x0e,
-                                  0x4b,
-                                  0x0e,
-                                  0x4a,
-                                  0x13,
-                                  0x60,
-                                  0x47,
-                                  0x20,
-                                  0x00,
-                                  0x21,
-                                  0x96,
-                                  0xf7,
-                                  0x96,
-                                  0xff,
-                                  0x46,
-                                  0x20,
-                                  0x00,
-                                  0x21,
-                                  0x96,
-                                  0xf7,
-                                  0x92,
-                                  0xff,
-                                  0x0a,
-                                  0x4a,
-                                  0x13,
-                                  0x68,
-                                  0x0a,
-                                  0x48,
-                                  0x03,
-                                  0x40,
-                                  0x13,
-                                  0x60,
-                                  0x0a,
-                                  0x4a,
-                                  0x13,
-                                  0x68,
-                                  0x0a,
-                                  0x48,
-                                  0x03,
-                                  0x40,
-                                  0x13,
-                                  0x60,
-                                  0x09,
-                                  0x4a,
-                                  0x13,
-                                  0x68,
-                                  0x09,
-                                  0x48,
-                                  0x03,
-                                  0x40,
-                                  0x13,
-                                  0x60,
-                                  0x00,
-                                  0xbd,
-                                  0x24,
-                                  0x80,
-                                  0x0e,
-                                  0x00,
-                                  0x81,
-                                  0x03,
-                                  0x0f,
-                                  0xfe,
-                                  0x5c,
-                                  0x00,
-                                  0x0f,
-                                  0x00,
-                                  0x60,
-                                  0xfc,
-                                  0x0e,
-                                  0x00,
-                                  0xfe,
-                                  0xff,
-                                  0x00,
-                                  0x00,
-                                  0xfc,
-                                  0xfc,
-                                  0x0e,
-                                  0x00,
-                                  0xff,
-                                  0x9f,
-                                  0x00,
-                                  0x00,
-                                  0x30,
-                                  0xfc,
-                                  0x0e,
-                                  0x00,
-                                  0x7f,
-                                  0xff,
-                                  0x00,
-                                  0x00 };
+    // data
+    0x88, 0x43, 0xd1, 0x07, 0x09, 0x0c, 0x08, 0x43,
+    0xa0, 0x62, 0x19, 0x23, 0xdb, 0x01, 0x33, 0x80,
+    0x7c, 0xf7, 0x88, 0xf8, 0x28, 0x76, 0x80, 0xf7,
+    0x17, 0xff, 0x43, 0x78, 0xeb, 0x70, 0x19, 0x23,
+    0xdb, 0x01, 0x33, 0x87, 0x7c, 0xf7, 0xbc, 0xfb,
+    0x0b, 0x60, 0xa3, 0x7b, 0x01, 0x49, 0x0b, 0x60,
+    0x90, 0xf7, 0x96, 0xfb, 0xd8, 0x1d, 0x08, 0x00,
+    0x00, 0xf0, 0x04, 0xf8, 0x00, 0x23, 0x79, 0xf7,
+    0xe3, 0xfa, 0x00, 0x00, 0x00, 0xb5, 0x00, 0x23,
+    0x11, 0x49, 0x0b, 0x60, 0x1d, 0x21, 0xc9, 0x03,
+    0x0b, 0x60, 0x7d, 0x20, 0x80, 0x01, 0x01, 0x38,
+    0xfd, 0xd1, 0x0e, 0x4b, 0x0e, 0x4a, 0x13, 0x60,
+    0x47, 0x20, 0x00, 0x21, 0x96, 0xf7, 0x96, 0xff,
+    0x46, 0x20, 0x00, 0x21, 0x96, 0xf7, 0x92, 0xff,
+    0x0a, 0x4a, 0x13, 0x68, 0x0a, 0x48, 0x03, 0x40,
+    0x13, 0x60, 0x0a, 0x4a, 0x13, 0x68, 0x0a, 0x48,
+    0x03, 0x40, 0x13, 0x60, 0x09, 0x4a, 0x13, 0x68,
+    0x09, 0x48, 0x03, 0x40, 0x13, 0x60, 0x00,
+    0xbd, 0x24, 0x80, 0x0e, 0x00, 0x81, 0x03,
+    0x0f, 0xfe, 0x5c, 0x00, 0x0f, 0x00, 0x60,
+    0xfc, 0x0e, 0x00, 0xfe, 0xff, 0x00, 0x00,
+    0xfc, 0xfc, 0x0e, 0x00, 0xff, 0x9f, 0x00,
+    0x00, 0x30, 0xfc, 0x0e, 0x00, 0x7f, 0xff,
+    0x00, 0x00
+};
 
 static struct wud_patch_install_cmd_array _wudPatchInstallCmd = {
     7,
@@ -1197,7 +1037,7 @@ static void __wudSeekWiiFitFile(void) {
     NANDSeekAsync(
         &_wudNandFileInfo,
         RP_HEALTH_FILE_OFFSET,
-        4,
+        0,
         &__wudSeekWiiFitCallback,
         &_wudNandBlock
     );
@@ -2026,7 +1866,7 @@ static WUDInitState __wudGetDevInfoFromWiiFit(void) {
         _wudNandLocked = TRUE;
 
         result = NANDSeekAsync(
-            &_wudNandFileInfo, 0, 4, &__wudNandResultCallback, &_wudNandBlock
+            &_wudNandFileInfo, 0, 0, &__wudNandResultCallback, &_wudNandBlock
         );
 
         break;
@@ -2693,32 +2533,27 @@ static void __wudWritePatchCallback(tBTM_VSC_CMPL *p1) {
     }
 }
 
-// TODO on release (fine in __wudWritePatchCallback, not in __wudRemovePatchCallback)
-
 static void __wudWritePatch(void) {
-    (void)_wudPatchOffset; // ok
-
-    u8 length = MIN(_wudPatchSize - _wudPatchOffset, 255 - sizeof(u32));
-
-    int i;
     byte_t buf[255];
 
+    int i;
+    u8 length = MIN(_wudPatchSize - _wudPatchOffset, sizeof buf - sizeof(u32));
+
     // stwbrx op
+    // don't feel like bringing in <stdint.h> for CHAR_BIT so deal with it
     for (i = 0; i < (int)sizeof(u32); i++)
         buf[i] = (_wudPatchAddress + _wudPatchOffset) >> (i * 8);
 
-    for (i = 0; i < (s32)length; i++) {
-        buf[(int)sizeof(u32) + i] = _wudPatchData
-            [sizeof(_wudPatchSize) + sizeof(_wudPatchOffset) + _wudPatchOffset + i];
+    for (i = 0; i < length; i++) {
+        buf[(int)sizeof(u32) + i] =
+            _wudPatchData[sizeof(_wudPatchSize) + sizeof(_wudPatchOffset)
+                          + _wudPatchOffset + i];
     }
 
     _wudPatchOffset += length;
-    BTM_VendorSpecificCommand(
-        BT_VSC_NINTENDO_WRITE_PATCH,
-        (int)sizeof(u32) + length,
-        buf,
-        &__wudWritePatchCallback
-    );
+    BTM_VendorSpecificCommand(BT_VSC_NINTENDO_WRITE_PATCH,
+                              (int)sizeof(u32) + length, buf,
+                              &__wudWritePatchCallback);
 }
 
 static void __wudRemovePatchCallback(tBTM_VSC_CMPL *p1) {

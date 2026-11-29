@@ -8,6 +8,7 @@
 #endif
 
 #define ALIGN(x) __attribute__((aligned(x)))
+#define IS_ALIGNED(x, align) (((unsigned long)(x) & ((align) - 1)) == 0)
 
 // There are two attributes for this for whatever reason
 // The __attribute__ didn't work on ec::malloc(), the __declspec errors on class methods

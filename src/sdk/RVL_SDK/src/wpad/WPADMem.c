@@ -18,11 +18,11 @@
 void WPADiClearMemBlock(WPADChannel chan) {
     wpad_cb_st *p_wpd = __rvl_p_wpadcb[chan];
 
-    p_wpd->memBlock.at_0x00 = 0;
-    p_wpd->memBlock.at_0x04 = 0;
-    p_wpd->memBlock.at_0x08 = 0;
-    p_wpd->memBlock.at_0x0c = 0;
-    p_wpd->memBlock.at_0x10 = NULL;
+    p_wpd->memBlock.busy = 0;
+    p_wpd->memBlock.data = 0;
+    p_wpd->memBlock.len = 0;
+    p_wpd->memBlock.addr = 0;
+    p_wpd->memBlock.cb = NULL;
 }
 
 WPADResult WPADWriteExtReg(
@@ -31,7 +31,7 @@ WPADResult WPADWriteExtReg(
     u16 length,
     WPADExtRegType extReg,
     u16 address,
-    WPADCallback *cb
+    WPADCallback cb
 ) {
     wpad_cb_st *p_wpd = __rvl_p_wpadcb[chan];
 

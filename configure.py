@@ -316,6 +316,7 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/wpad/WPAD.c"),
             Object(Matching, "sdk/RVL_SDK/src/wpad/WPADEncrypt.c"),
             Object(Equivalent, "sdk/RVL_SDK/src/wpad/WPADHIDParser.c"),
+            Object(Matching, "sdk/RVL_SDK/src/wpad/WPADMem.c"),
         ],
     },
 ]

@@ -312,6 +312,7 @@ config.libs = [
         "objects": [
             Object(Matching, "sdk/RVL_SDK/src/kpad/KPAD.c"),
             Object(Equivalent, "sdk/RVL_SDK/src/kpad/KMPLS.c"),
+            Object(Equivalent, "sdk/RVL_SDK/src/kpad/KZMplsTestSub.c"),
             Object(Matching, "sdk/RVL_SDK/src/wpad/WPAD.c"),
             Object(Matching, "sdk/RVL_SDK/src/wpad/WPADEncrypt.c"),
             Object(Equivalent, "sdk/RVL_SDK/src/wpad/WPADHIDParser.c"),

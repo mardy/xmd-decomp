@@ -1,8 +1,5 @@
-#define SDK_AUG2010 1
-#include <tp/revolution/include/revolution/os.h>
-#include <tp/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath>
-
-#include "tp/revolution/src/kpad/__kpad.h"
+#include "revolution/KPAD.h"
+#include "revolution/math.h"
 
 KPADMPDir e_dir = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}};
 
@@ -96,14 +93,15 @@ void __KMPLS_make_vec_dir(KPADMPDir* dir, Vec* v1, Vec* v2) {
     f32 f;
 
     yz = v1->y * v2->z;
-    zx = v1->z * v2->x;
-    xy = v1->x * v2->y;
     zy = v1->z * v2->y;
-    xz = v1->x * v2->z;
-    yx = v1->y * v2->x;
-
     c.x = yz - zy;
+
+    zx = v1->z * v2->x;
+    xz = v1->x * v2->z;
     c.y = zx - xz;
+
+    xy = v1->x * v2->y;
+    yx = v1->y * v2->x;
     c.z = xy - yx;
 
     len = (f32)sqrt(c.x * c.x + c.y * c.y + c.z * c.z);

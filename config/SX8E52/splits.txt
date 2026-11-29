@@ -68,5 +68,9 @@ sdk/RVL_SDK/src/kpad/KMPLS.c:
 	.sbss       start:0x807D2040 end:0x807D2044
 	.sdata2     start:0x807D64B0 end:0x807D6538
 
+sdk/RVL_SDK/src/kpad/KZMplsTestSub.c:
+	.text       start:0x8033A520 end:0x8033AF24
+	.sdata2     start:0x807D6538 end:0x807D6548
+
 sdk/RVL_SDK/src/wpad/WPAD-todo2.c:
 	.text       start:0x8033AF30 end:0x8034DF70

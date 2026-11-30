@@ -63,11 +63,14 @@ sdk/RVL_SDK/src/wpad/WUD.c:
 	.bss        start:0x80816720 end:0x808188C8
 
 sdk/RVL_SDK/src/wpad/WUDHidHost.c:
-	.text       start:0x80305A30 end:0x80305E40
+	.text       start:0x80305A30 end:0x80305E68
 	.data       start:0x80789E58 end:0x80789E98
 
+sdk/RVL_SDK/src/bte/gki_buffer.c:
+	.text       start:0x80305E70 end:0x803072F8
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80305E40 end:0x803334A0
+	.text       start:0x80307300 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

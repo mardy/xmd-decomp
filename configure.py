@@ -333,6 +333,90 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/wpad/WUDHidHost.c"),
         ],
     ),
+    RVLSDKLib("bte", [
+            Object(Matching, "sdk/RVL_SDK/src/bte/gki_buffer.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/gki_time.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/gki_ppc.c"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/hcisu_h2.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/uusb_ppc.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_cfg.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_cfg.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_cfg.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bte_hcisu.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bte_init.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bte_logmsg.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bte_main.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btu_task1.c"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bd.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_conn.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_main.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/ptim.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/utl.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_act.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_main.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_pm.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_act.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_main.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_utils.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_acl.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_dev.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_devctl.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_discovery.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_inq.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_main.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_pm.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_sco.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btm_sec.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/btu_hcif.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/btu_init.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/wbt_ext.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/gap_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/gap_conn.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/gap_utils.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/hcicmds.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_conn.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_mgmt.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_pm.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidh_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidh_conn.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/l2c_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/l2c_csm.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/l2c_link.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/l2c_main.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/l2c_utils.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/port_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/port_rfc.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/port_utils.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_l2cap_if.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_mx_fsm.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_fsm.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_if.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_ts_frames.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_utils.c", mw_version = "GC/3.0a5"),
+
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_db.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_discovery.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_main.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_server.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_utils.c", mw_version = "GC/3.0a5"),
+        ]
+    ),
 ]
 
 

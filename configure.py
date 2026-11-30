@@ -271,6 +271,20 @@ def Rel(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     }
 
 
+# Helper function for RVL_SDK libraries
+def RVLSDKLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
+    return {
+        "lib": lib_name,
+        "mw_version": config.linker_version,
+        "cflags": [
+            *cflags_sdk,
+            f"-i src/sdk/RVL_SDK/private/{lib_name}",
+        ],
+        "progress_category": "sdk",
+        "objects": objects,
+    }
+
+
 Matching = True                   # Object matches and should be linked
 NonMatching = False               # Object does not match and should not be linked
 Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
@@ -304,15 +318,13 @@ config.libs = [
             Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
         ],
     },
-    {
-        "lib": "SDK",
-        "mw_version": config.linker_version,
-        "cflags": cflags_sdk,
-        "progress_category": "sdk",  # str | List[str]
-        "objects": [
+    RVLSDKLib("kpad", [
             Object(Matching, "sdk/RVL_SDK/src/kpad/KPAD.c"),
             Object(Equivalent, "sdk/RVL_SDK/src/kpad/KMPLS.c"),
             Object(Equivalent, "sdk/RVL_SDK/src/kpad/KZMplsTestSub.c"),
+        ],
+    ),
+    RVLSDKLib("wpad", [
             Object(Matching, "sdk/RVL_SDK/src/wpad/WPAD.c"),
             Object(Matching, "sdk/RVL_SDK/src/wpad/WPADEncrypt.c"),
             Object(Equivalent, "sdk/RVL_SDK/src/wpad/WPADHIDParser.c"),
@@ -320,7 +332,7 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/wpad/WUD.c"),
             Object(Matching, "sdk/RVL_SDK/src/wpad/WUDHidHost.c"),
         ],
-    },
+    ),
 ]
 
 

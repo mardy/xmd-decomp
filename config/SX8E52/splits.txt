@@ -108,8 +108,14 @@ sdk/RVL_SDK/src/bte/bte_main.c:
 	.sbss       start:0x807D1FD0 end:0x807D1FD8
 	.bss        start:0x80843C20 end:0x80844C50
 
+sdk/RVL_SDK/src/bte/btu_task1.c:
+	.text       start:0x803091A0 end:0x803095E4
+	.sdata      start:0x807CD448 end:0x807CD450
+	.sbss       start:0x807D1FD8 end:0x807D1FE0
+	.bss        start:0x80844C50 end:0x80844CD8
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x803091A0 end:0x803334A0
+	.text       start:0x803095E4 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

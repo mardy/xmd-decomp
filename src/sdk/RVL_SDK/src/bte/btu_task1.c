@@ -42,9 +42,14 @@
 #include "sdp_int.h"
 
 #include <revolution/types.h>
+#include <OS.h>
 
-#define IS_BTE
-#include <revolution.h>
+#if DECOMP_MATCH
+void GKI_exception(UINT16 code, char *msg);
+inline void btm_discovery_timeout(void) {
+    ((void (*)(void))GKI_exception)();
+}
+#endif
 
 #if !defined(NDEBUG)
 # define BTU_TASK_TRACE(msg_)		\

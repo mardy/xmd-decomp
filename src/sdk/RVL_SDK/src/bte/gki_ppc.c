@@ -35,9 +35,6 @@
 
 #include <revolution/types.h>
 
-#define IS_BTE
-#include <revolution.h>
-
 static UINT8 GKI_init_btu_task(UINT8 task_id);
 
 extern void *App_MEMalloc(size_t size);
@@ -45,7 +42,7 @@ extern int App_MEMfree(void *ptr);
 
 tGKI_CB	gki_cb;
 
-void GKI_init(void)
+void GKI_Init(void)
 {
 	memset(&gki_cb, 0, sizeof gki_cb);
 
@@ -182,10 +179,12 @@ UINT8 GKI_isend_event(UINT8 task_id, UINT16 event)
 	return GKI_SUCCESS;
 }
 
+#ifndef DECOMP_MATCH
 UINT8 GKI_get_taskid(void)
 {
 	return PPC_TASK;
 }
+#endif
 
 INT8 *GKI_map_taskname(UINT8 task_id)
 {
@@ -221,10 +220,12 @@ void GKI_disable(void)
 	++gki_cb.os.int_index;
 }
 
+#ifndef DECOMP_MATCH
 void GKI_exception(UINT16 code, char *msg)
 {
 	/* ... */
 }
+#endif
 
 INT8 *GKI_get_time_stamp(INT8 *tbuf)
 {

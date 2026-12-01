@@ -40,6 +40,13 @@
 #include "misc.h"
 #include "uusb.h"
 
+#if DECOMP_MATCH
+int gdev_cc_close();
+inline UINT16 UUSB_Read(UINT8 p1, void *p2, UINT16 p3) {
+    return ((UINT16 (*)(UINT8, void *, UINT16))gdev_cc_close)(p1, p2, p3);
+}
+#endif
+
 #define HCI_CMD_PREAMBLE_SIZE	3
 #define HCI_ACL_PREAMBLE_SIZE	4
 #define HCI_SCO_PREAMBLE_SIZE	3

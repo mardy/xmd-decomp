@@ -4,6 +4,8 @@
 #define FORCE_LOCAL_INLINE _Pragma("push") _Pragma("force_active on") inline
 #define END_FORCE_LOCAL_INLINE _Pragma("pop")
 
+#define NO_INLINE __attribute__((never_inline))
+
 #ifdef VERSION_SZBE69_B8
 #define UNPOOL_DATA _Pragma("push") _Pragma("pool_data off")
 #define END_UNPOOL_DATA _Pragma("pop")

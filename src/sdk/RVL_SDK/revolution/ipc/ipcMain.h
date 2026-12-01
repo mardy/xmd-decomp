@@ -19,7 +19,7 @@ static inline void ACRWriteReg(u32 reg, u32 val) {
 void IPCInit(void);
 void IPCReInit(void);
 u32 IPCReadReg(s32 index);
-void IPCWriteReg(s32 index, u32 value);
+void IPCWriteReg(u32 index, u32 value);
 void* IPCGetBufferHi(void);
 void* IPCGetBufferLo(void);
 void IPCSetBufferLo(void* lo);

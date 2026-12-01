@@ -68,9 +68,29 @@ sdk/RVL_SDK/src/wpad/WUDHidHost.c:
 
 sdk/RVL_SDK/src/bte/gki_buffer.c:
 	.text       start:0x80305E70 end:0x803072F8
+	.data       start:0x80789E98 end:0x80789FE0
+
+sdk/RVL_SDK/src/bte/gki_time.c:
+	.text       start:0x80307300 end:0x80307864
+
+sdk/RVL_SDK/src/bte/gki_ppc.c:
+	.text       start:0x80307870 end:0x80307B14
+	.bss        start:0x808188C8 end:0x808413A8
+
+sdk/RVL_SDK/src/bte/hcisu_h2.c:
+	.text       start:0x80307B20 end:0x803081DC
+	.data       start:0x80789FE0 end:0x8078A050
+	.sdata2     start:0x807D63B8 end:0x807D63C8
+	.bss        start:0x808413A8 end:0x808413E0
+
+sdk/RVL_SDK/src/bte/uusb_ppc.c:
+	.text       start:0x803081E0 end:0x80308E44
+	.sdata      start:0x807CD3F8 end:0x807CD408
+	.sbss       start:0x807D1FB0 end:0x807D1FC8
+	.bss        start:0x808413E0 end:0x80843440
 
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80307300 end:0x803334A0
+	.text       start:0x80308E50 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

@@ -333,8 +333,18 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/wpad/WUDHidHost.c"),
         ],
     ),
-    RVLSDKLib("bte", [
-            Object(Matching, "sdk/RVL_SDK/src/bte/gki_buffer.c"),
+    {
+        "lib": "bte",
+        "mw_version": config.linker_version,
+        "cflags": [
+            *cflags_sdk,
+            #"-fp_contract on",
+            "-i src/sdk/RVL_SDK/private/bte",
+            "-i src/sdk/RVL_SDK",
+        ],
+        "progress_category": "sdk",
+        "objects": [
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/gki_buffer.c"),
             Object(Matching, "sdk/RVL_SDK/src/bte/gki_time.c"),
             Object(Matching, "sdk/RVL_SDK/src/bte/gki_ppc.c"),
 
@@ -416,7 +426,7 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/bte/sdp_server.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/sdp_utils.c", mw_version = "GC/3.0a5"),
         ]
-    ),
+    },
 ]
 
 

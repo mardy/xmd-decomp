@@ -34,6 +34,9 @@
 	extern "C" {
 #endif
 
+#include "os/OSAssert.h"
+#define ASSERTLINE(line, exp) OSAssert_Line(line, exp)
+
 typedef UINT8 tGKI_STATUS;
 enum
 {

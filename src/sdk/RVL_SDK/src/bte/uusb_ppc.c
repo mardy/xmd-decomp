@@ -12,10 +12,9 @@
 #include "hci.h"
 #include "l2c_int.h"
 
-#define IS_BTE
-#include <revolution.h>
-#include <private/usb.h>
-#include <private/ipc.h>
+#include "usb/usb.h"
+#include "private/ipc.h"
+#include "private/iostypes.h"
 
 #undef NULL
 #define NULL	((void *)(0))
@@ -24,6 +23,11 @@
 # define UUSBDBG(param, ...)	do { ALOGD(param, ##__VA_ARGS__); } while (FALSE)
 #else
 # define UUSBDBG(param, ...)	do {} while (FALSE)
+#endif
+
+#if DECOMP_MATCH
+IPCResult gdev_cc_close();
+IPCResult IUSB_CloseLib(void) { return gdev_cc_close(); }
 #endif
 
 typedef struct
@@ -54,13 +58,13 @@ typedef struct
 
 static void uusb_ReleaseCmdBufferPool(void);
 static void uusb_ReleaseAclBufferPool(void);
-static void uusb_CloseDeviceCB(long result, void *p_data);
-static void uusb_ReadIntrDataCB(long result, void *p_data);
-static void uusb_ReadBulkDataCB(long result, void *p_data);
+static void uusb_CloseDeviceCB(IPCResult result, void *p_data);
+static void uusb_ReadIntrDataCB(IPCResult result, void *p_data);
+static void uusb_ReadBulkDataCB(IPCResult result, void *p_data);
 static void uusb_issue_bulk_read(void);
-static void uusb_issue_intr_read(void) NO_INLINE;
-static void uusb_WriteCtrlDataCB(long result, void *p_data);
-static void uusb_WriteBulkDataCB(long result, void *p_data);
+static void uusb_issue_intr_read(void);
+static void uusb_WriteCtrlDataCB(IPCResult result, void *p_data);
+static void uusb_WriteBulkDataCB(IPCResult result, void *p_data);
 static long uusb_get_devId(int vid, int pid);
 
 static tUUSB_CB usb;
@@ -153,7 +157,7 @@ static void uusb_ReleaseAclBufferPool(void)
 	usb.acl_buffer_pool = GKI_INVALID_POOL;
 }
 
-static void uusb_CloseDeviceCB(long result, void *p_data)
+static void uusb_CloseDeviceCB(IPCResult result, void *p_data)
 {
 	usb.bulkEndpoint1 = 0;
 	usb.bulkEndpoint2 = 0;
@@ -170,7 +174,7 @@ static void uusb_CloseDeviceCB(long result, void *p_data)
 		(*usb.cback)(4, result);
 }
 
-static void uusb_ReadIntrDataCB(long result, void *p_data)
+static void uusb_ReadIntrDataCB(IPCResult result, void *p_data)
 {
 	int sp14 = 0;
 	UINT32 len;
@@ -228,7 +232,7 @@ end:
 	uusb_issue_intr_read();
 }
 
-static void uusb_ReadBulkDataCB(long result, void *p_data)
+static void uusb_ReadBulkDataCB(IPCResult result, void *p_data)
 {
 	int sp14 = 0;
 	UINT32 len;
@@ -347,7 +351,7 @@ static void uusb_issue_intr_read(void)
 	usb.reading_intr_data = TRUE;
 }
 
-static void uusb_WriteCtrlDataCB(long result, void *p_data)
+static void uusb_WriteCtrlDataCB(IPCResult result, void *p_data)
 {
 	HC_BT_HDR *p_buf = NULL;
 	void *p_buffer = NULL;
@@ -395,7 +399,7 @@ static void uusb_WriteCtrlDataCB(long result, void *p_data)
 	}
 }
 
-static void uusb_WriteBulkDataCB(long result, void *p_data)
+static void uusb_WriteBulkDataCB(IPCResult result, void *p_data)
 {
 	HC_BT_HDR *p_buf = NULL;
 	void *p_buffer = NULL;
@@ -449,13 +453,13 @@ static long uusb_get_devId(int vid, int pid)
 	if (__ntd_ohci_init_flag == TRUE)
 	{
 		if (__ntd_ohci == 0)
-			ret = IUSB_OpenDeviceIds("oh0", vid, pid, &usb.fd);
+			ret = IUSB_OpenDeviceIds("oh0", vid, pid, (IPCResult*)&usb.fd);
 		else if (__ntd_ohci == 1)
-			ret = IUSB_OpenDeviceIds("oh1", vid, pid, &usb.fd);
+			ret = IUSB_OpenDeviceIds("oh1", vid, pid, (IPCResult*)&usb.fd);
 	}
 	else
 	{
-		ret = IUSB_OpenDeviceIds("oh1", vid, pid, &usb.fd);
+		ret = IUSB_OpenDeviceIds("oh1", vid, pid, (IPCResult*)&usb.fd);
 	}
 
 	if (0 <= ret)

@@ -37,8 +37,16 @@
 #include "hci.h"
 #include "uusb.h" // wait4hci
 
-#define IS_BTE
-#include <revolution.h>
+#include "OS.h"
+
+#if DECOMP_MATCH
+inline void GKI_delay(UINT32 p1) {
+    ((void (*)(UINT32))GKI_exception)(p1);
+}
+inline void GKI_run(void *p1) {
+    ((void (*)(void*))GKI_exception)(p1);
+}
+#endif
 
 static void BTE_InitSys(void);
 static void bta_register_os_callbacks(void);
@@ -47,7 +55,7 @@ static void BTUInterruptHandler(OSAlarm *alarm, OSContext *context);
 static void BTE_BringUpStack(void);
 
 static OSAlarm _bte_alarm;
-unsigned char __BTUInterruptHandlerStack[0x1000] ALIGN32;
+unsigned char __BTUInterruptHandlerStack[0x1000] ALIGN(32);
 
 static tHCI_CFG bte_hcisu_h2_cfg =
 {
@@ -90,8 +98,8 @@ static void BTUInterruptHandler(OSAlarm *alarm, OSContext *context)
 	start = __OSGetSystemTime();
 #endif
 
-	OSSwitchFiber((u32)btu_task_msg_handler,
-	              (u32)(__BTUInterruptHandlerStack
+	OSSwitchFiber(btu_task_msg_handler,
+	              (__BTUInterruptHandlerStack
 	                  + sizeof __BTUInterruptHandlerStack));
 
 #if !defined(NDEBUG)
@@ -128,7 +136,7 @@ tBTA_STATUS BTA_Init(void)
 {
 	BTE_InitSys();
 
-	GKI_init();
+	GKI_Init();
 	GKI_enable();
 
 	BTE_Init();

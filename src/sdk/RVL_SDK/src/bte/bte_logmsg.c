@@ -31,8 +31,7 @@
 #include "bt_trace.h"
 #include "data_types.h" // UINT32
 
-#define IS_BTE
-#include <revolution.h>
+#include "os/OSError.h"
 
 #define BTE_LOG_BUF_SIZE	2000
 

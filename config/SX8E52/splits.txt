@@ -89,8 +89,20 @@ sdk/RVL_SDK/src/bte/uusb_ppc.c:
 	.sbss       start:0x807D1FB0 end:0x807D1FC8
 	.bss        start:0x808413E0 end:0x80843440
 
+sdk/RVL_SDK/src/bte/bte_hcisu.c:
+	.text       start:0x80308E50 end:0x80308F20
+	.sbss       start:0x807D1FC8 end:0x807D1FD0
+
+sdk/RVL_SDK/src/bte/bte_init.c:
+	.text       start:0x80308F20 end:0x80308F4C
+
+sdk/RVL_SDK/src/bte/bte_logmsg.c:
+	.text       start:0x80308F50 end:0x80309028
+	.sdata      start:0x807CD438 end:0x807CD43C
+	.bss        start:0x80843440 end:0x80843C20
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80308E50 end:0x803334A0
+	.text       start:0x80309030 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

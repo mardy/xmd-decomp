@@ -50,6 +50,20 @@
 #include "sdpdefs.h"
 #include "wbt_api.h"
 
+#if DECOMP_MATCH
+int gdev_cc_close(void);
+tBTM_STATUS merged_fn_801F1250(BD_ADDR bd_addr, LINK_KEY key);
+inline void L2CA_RegisterCompression(tL2CA_COMPRESS_CB *p1, int p2)
+{
+    ((void (*)(tL2CA_COMPRESS_CB *, int))GKI_exception)(p1, p2);
+}
+inline BOOLEAN bta_dm_co_get_compress_memory(tBTA_SYS_ID p1, UINT8 **p2, UINT32 *p3)
+{
+    return ((BOOLEAN (*)(tBTA_SYS_ID, UINT8 **, UINT32 *))gdev_cc_close)(p1, p2, p3);
+}
+#define bta_dm_link_key_request_cback merged_fn_801F1250
+#endif
+
 static void bta_dm_disable_timer_cback(TIMER_LIST_ENT *p_tle);
 
 static void bta_dm_search_timer_cback(TIMER_LIST_ENT *p_tle);
@@ -74,7 +88,9 @@ static tBTM_STATUS bta_dm_authorize_cback(BD_ADDR bd_addr, DEV_CLASS dev_class,
 static void bta_dm_pinname_cback(void *p_data);
 static tBTM_STATUS bta_dm_pin_cback(BD_ADDR bd_addr, DEV_CLASS dev_class,
                                     BD_NAME bd_name);
+#ifndef DECOMP_MATCH
 static tBTM_STATUS bta_dm_link_key_request_cback(BD_ADDR bd_addr, LINK_KEY key);
+#endif
 static tBTM_STATUS bta_dm_new_link_key_cback(BD_ADDR bd_addr,
                                              DEV_CLASS dev_class,
                                              BD_NAME bd_name, LINK_KEY key,
@@ -90,7 +106,10 @@ static void bta_dm_acl_change_cback(BD_ADDR p_bda, DEV_CLASS p_dc,
                                     BD_NAME p_bdn, BD_FEATURES features,
                                     BOOLEAN is_new);
 
-static void bta_dm_disable_conn_down_timer_cback(TIMER_LIST_ENT *p_tle);
+#ifndef DECOMP_MATCH
+static
+#endif
+void bta_dm_disable_conn_down_timer_cback(TIMER_LIST_ENT *p_tle);
 static void bta_dm_rssi_cback(tBTM_RSSI_RESULTS *p_result);
 static void bta_dm_link_quality_cback(tBTM_LINK_QUALITY_RESULTS *p_result);
 
@@ -216,7 +235,7 @@ void bta_dm_disable(tBTA_DM_MSG *p_data)
 	if (BTM_GetNumAclLinks() == 0)
 	{
 		bta_dm_cb.disable_timer.p_cback =
-			(TIMER_CBACK *)&bta_dm_disable_conn_down_timer_cback;
+            (TIMER_CBACK *)&bta_dm_disable_conn_down_timer_cback;
 		bta_sys_start_timer(&bta_dm_cb.disable_timer, 0, BTA_DISABLE_DELAY);
 	}
 	else
@@ -1135,10 +1154,12 @@ static tBTM_STATUS bta_dm_pin_cback(BD_ADDR bd_addr, DEV_CLASS dev_class,
 	return BTM_CMD_STARTED;
 }
 
+#ifndef DECOMP_MATCH
 static tBTM_STATUS bta_dm_link_key_request_cback(BD_ADDR bd_addr, LINK_KEY key)
 {
 	return BTM_NOT_AUTHORIZED;
 }
+#endif
 
 static tBTM_STATUS bta_dm_new_link_key_cback(BD_ADDR bd_addr,
                                              DEV_CLASS dev_class,
@@ -1341,7 +1362,10 @@ void bta_dm_acl_change(tBTA_DM_MSG *p_data)
 	}
 }
 
-static void bta_dm_disable_conn_down_timer_cback(TIMER_LIST_ENT *p_tle)
+#ifndef DECOMP_MATCH
+static
+#endif
+void bta_dm_disable_conn_down_timer_cback(TIMER_LIST_ENT *p_tle)
 {
 	(*bta_dm_cb.p_sec_cback)(BTA_DM_DISABLE_EVT, NULL);
 }
@@ -1376,6 +1400,7 @@ static void bta_dm_link_quality_cback(tBTM_LINK_QUALITY_RESULTS *p_result)
 	}
 }
 
+#ifndef DECOMP_MATCH
 BOOLEAN bta_sys_check_compress(int param_1, UINT8 app_id, BD_ADDR peer_addr)
 {
 	BOOLEAN status = FALSE;
@@ -1397,6 +1422,7 @@ BOOLEAN bta_sys_check_compress(int param_1, UINT8 app_id, BD_ADDR peer_addr)
 
 	return status;
 }
+#endif
 
 static BOOLEAN bta_dm_l2cap_server_compress_cback(
 	BD_ADDR peer_addr, int param_2, int param_3, int param_4,
@@ -1625,11 +1651,6 @@ void bta_dm_keep_acl(tBTA_DM_MSG *p_data)
 		L2CA_SetIdleTimeoutByBdAddr((BD_ADDR_PTR)BT_BD_ANY, 2);
 		L2CA_SetIdleTimeout(0, 2, TRUE);
 	}
-}
-
-void bta_dm_immediate_disable(void)
-{
-	(*bta_dm_cb.p_sec_cback)(BTA_DM_DISABLE_EVT, NULL);
 }
 
 void bta_dm_reset_complete(void *p1)

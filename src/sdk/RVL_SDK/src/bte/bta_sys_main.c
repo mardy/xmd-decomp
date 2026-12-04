@@ -36,6 +36,13 @@
 #include "gki.h"
 #include "ptim.h"
 
+#if DECOMP_MATCH
+void bta_dm_disable_conn_down_timer_cback();
+inline void bta_dm_immediate_disable() {
+    bta_dm_disable_conn_down_timer_cback();
+}
+#endif
+
 #ifndef BTA_SYS_TIMER_PERIOD
 # define BTA_SYS_TIMER_PERIOD	1000
 #endif

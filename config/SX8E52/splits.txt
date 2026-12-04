@@ -13,11 +13,18 @@ Sections:
 	.sbss2      type:bss align:32
 	.bss        type:bss align:64
 
-alltherest.c:
+alltherest0.c:
 	extab       start:0x80006750 end:0x800338C8
 	extabindex  start:0x80033EB8 end:0x80043D88
-	.text       start:0x80044644 end:0x80297D10
-	.ctors      start:0x806CCF84 end:0x806CD128
+	.text       start:0x80044644 end:0x801F1250
+	.ctors      start:0x806CCF84 end:0x806CD0F8
+
+merged_fn_801F1250.c:
+	.text       start:0x801F1250 end:0x801F1258
+
+alltherest1.c:
+	.text       start:0x801F1260 end:0x80297D10
+	.ctors      start:0x806CD0F8 end:0x806CD128
 
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x802C2910 end:0x802C2980
@@ -90,6 +97,10 @@ sdk/RVL_SDK/src/bte/uusb_ppc.c:
 	.sbss       start:0x807D1FB0 end:0x807D1FC8
 	.bss        start:0x808413E0 end:0x80843440
 
+sdk/RVL_SDK/src/bte/bta_dm_cfg.c:
+	.rodata     start:0x806EDE48 end:0x806EDED8
+	.sdata      start:0x807CD408 end:0x807CD410
+
 sdk/RVL_SDK/src/bte/bte_hcisu.c:
 	.text       start:0x80308E50 end:0x80308F20
 	.sbss       start:0x807D1FC8 end:0x807D1FD0
@@ -114,8 +125,33 @@ sdk/RVL_SDK/src/bte/btu_task1.c:
 	.sbss       start:0x807D1FD8 end:0x807D1FE0
 	.bss        start:0x80844C50 end:0x80844CD8
 
+sdk/RVL_SDK/src/bte/bd.c:
+	.text       start:0x803095E4 end:0x803096B8
+
+sdk/RVL_SDK/src/bte/bta_sys_conn.c:
+	.text       start:0x803096B8 end:0x8030990C
+
+sdk/RVL_SDK/src/bte/bta_sys_main.c:
+	.text       start:0x8030990C end:0x80309B50
+	.data       start:0x8078A050 end:0x8078A088
+	.sbss       start:0x807D1FE0 end:0x807D1FE8
+	.bss        start:0x80844CD8 end:0x80844D68
+
+sdk/RVL_SDK/src/bte/ptim.c:
+	.text       start:0x80309B50 end:0x80309D30
+
+sdk/RVL_SDK/src/bte/utl.c:
+	.text       start:0x80309D30 end:0x80309D74
+
+sdk/RVL_SDK/src/bte/bta_dm_act.c:
+	.text       start:0x80309D74 end:0x8030BFB4
+	.rodata     start:0x806EDEE8 end:0x806EDF90
+	.data       start:0x8078A088 end:0x8078A1C8
+	.sdata2     start:0x807D63D0 end:0x807D63D8
+	.bss        start:0x80844D68 end:0x80844D98
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x803095E4 end:0x803334A0
+	.text       start:0x8030BFB4 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

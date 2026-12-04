@@ -303,7 +303,17 @@ cflags_sdk = [
     "-ipa file",
     "-i src/sdk/RVL_SDK/revolution",
     "-i src/sdk/PowerPC_EABI_Support/MSL",
+    "-i src/sdk/RVL_SDK",
     "-i src/sdk/",
+]
+cflags_sdk_bte = [
+    *cflags_sdk,
+    "-i src/sdk/RVL_SDK/private/bte",
+]
+cflags_sdk_bte_noalign = [
+    *cflags_sdk_bte,
+    "-inline all",
+    "-func_align 4",
 ]
 config.warn_missing_config = True
 config.warn_missing_source = False
@@ -316,6 +326,15 @@ config.libs = [
         "objects": [
             Object(NonMatching, "Runtime.PPCEABI.H/global_destructor_chain.c"),
             Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
+        ],
+    },
+    {
+        "lib": "mergedfuns",
+        "mw_version": config.linker_version,
+        "cflags": cflags_runtime,
+        "progress_category": "sdk",  # str | List[str]
+        "objects": [
+            Object(Matching, "merged_fn_801F1250.c"),
         ],
     },
     RVLSDKLib("kpad", [
@@ -336,12 +355,7 @@ config.libs = [
     {
         "lib": "bte",
         "mw_version": config.linker_version,
-        "cflags": [
-            *cflags_sdk,
-            #"-fp_contract on",
-            "-i src/sdk/RVL_SDK/private/bte",
-            "-i src/sdk/RVL_SDK",
-        ],
+        "cflags": cflags_sdk_bte,
         "progress_category": "sdk",
         "objects": [
             Object(Equivalent, "sdk/RVL_SDK/src/bte/gki_buffer.c"),
@@ -358,13 +372,13 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/bte/bte_logmsg.c"),
             Object(Matching, "sdk/RVL_SDK/src/bte/bte_main.c"),
             Object(Matching, "sdk/RVL_SDK/src/bte/btu_task1.c"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/bd.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_conn.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_main.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/ptim.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/utl.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bd.c", cflags=cflags_sdk_bte_noalign),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_conn.c", cflags=cflags_sdk_bte_noalign),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_sys_main.c", cflags=cflags_sdk_bte_noalign),
+            Object(Matching, "sdk/RVL_SDK/src/bte/ptim.c", cflags=cflags_sdk_bte_noalign),
+            Object(Matching, "sdk/RVL_SDK/src/bte/utl.c", cflags=cflags_sdk_bte_noalign),
 
-            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_act.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_act.c", mw_version = "GC/3.0a5", cflags=cflags_sdk_bte_noalign),
             Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_api.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_main.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/bta_dm_pm.c", mw_version = "GC/3.0a5"),

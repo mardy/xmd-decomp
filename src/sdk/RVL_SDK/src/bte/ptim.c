@@ -34,6 +34,13 @@
 #include "bta_sys.h"
 #include "gki.h"
 
+#ifdef DECOMP_MATCH
+void fn_801C9100(TIMER_LIST_Q *p_timer_listq);
+static inline void GKI_init_timer_list(TIMER_LIST_Q *p_timer_listq) {
+    fn_801C9100(p_timer_listq);
+}
+#endif
+
 void ptim_init(tPTIM_CB *p_cb, UINT16 period, UINT8 timer_id)
 {
 	GKI_init_timer_list(&p_cb->timer_queue);

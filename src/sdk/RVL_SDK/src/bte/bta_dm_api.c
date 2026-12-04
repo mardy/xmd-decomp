@@ -37,6 +37,15 @@
 #include "btm_api.h"
 #include "gki.h"
 
+#ifdef DECOMP_MATCH
+inline void GKI_sched_lock(void) {
+    ((void (*)(void))GKI_exception)();
+}
+inline void GKI_sched_unlock(void) {
+    ((void (*)(void))GKI_exception)();
+}
+#endif
+
 static tBTA_SYS_REG const bta_dm_reg =
 {
 	&bta_dm_sm_execute,

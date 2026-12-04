@@ -1653,10 +1653,12 @@ void bta_dm_keep_acl(tBTA_DM_MSG *p_data)
 	}
 }
 
+#ifndef DECOMP_MATCH
 void bta_dm_reset_complete(void *p1)
 {
 	/* ... */
 }
+#endif
 
 void bta_dm_send_hci_reset(tBTA_DM_MSG *p_data)
 {
@@ -1667,5 +1669,9 @@ void bta_dm_send_hci_reset(tBTA_DM_MSG *p_data)
 	if ((p_buf = HCI_GET_CMD_BUF(sizeof *p_buf)) != NULL)
 		btsnd_hcic_write_scan_enable(p_buf, HCI_NO_SCAN_ENABLED);
 
+#ifdef DECOMP_MATCH
+	BTM_SendHciReset((void*)&GKI_exception);
+#else
 	BTM_SendHciReset(&bta_dm_reset_complete);
+#endif
 }

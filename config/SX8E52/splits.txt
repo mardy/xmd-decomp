@@ -154,8 +154,13 @@ sdk/RVL_SDK/src/bte/bta_dm_api.c:
 	.text       start:0x8030C088 end:0x8030C4F4
 	.sdata2     start:0x807D63D8 end:0x807D63E8
 
+sdk/RVL_SDK/src/bte/bta_dm_main.c:
+	.text       start:0x8030C4F4 end:0x8030C654
+	.rodata     start:0x806EDF90 end:0x806EE0B8
+	.bss        start:0x80844D98 end:0x80844F18
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x8030C4F4 end:0x803334A0
+	.text       start:0x8030C654 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

@@ -38,6 +38,15 @@
 #include "gki.h"
 #include "hiddefs.h"
 
+#ifdef DECOMP_MATCH
+inline void GKI_sched_lock(void) {
+    ((void (*)(void))GKI_exception)();
+}
+inline void GKI_sched_unlock(void) {
+    ((void (*)(void))GKI_exception)();
+}
+#endif
+
 static void bta_hh_snd_write_dev(UINT8 dev_handle, UINT8 t_type, UINT8 param,
                                  UINT16 data, UINT8 rpt_id, BT_HDR *p_data);
 

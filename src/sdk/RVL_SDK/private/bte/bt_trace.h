@@ -59,6 +59,10 @@ inline void LogMsg_3(UINT32 trace_set_mask, char const *fmt_str, UINT32 p1, UINT
 {
     ((void (*)(UINT32, char const *, UINT32, UINT32, UINT32))LogMsg_0)(trace_set_mask, fmt_str, p1, p2, p3);
 }
+inline void LogMsg_4(UINT32 trace_set_mask, char const *fmt_str, UINT32 p1, UINT32 p2, UINT32 p3, UINT32 p4)
+{
+    ((void (*)(UINT32, char const *, UINT32, UINT32, UINT32, UINT32))LogMsg_0)(trace_set_mask, fmt_str, p1, p2, p3, p4);
+}
 #endif
 
 #define BDLT_VA_APPLY_(m, _6, _5, _4, _3, _2, _1, _0, x, ...)	m(x)

@@ -386,7 +386,7 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_act.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_api.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_main.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_utils.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/bta_hh_utils.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
             Object(Matching, "sdk/RVL_SDK/src/bte/btm_acl.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/btm_dev.c", mw_version = "GC/3.0a5"),

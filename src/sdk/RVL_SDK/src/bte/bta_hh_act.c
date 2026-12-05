@@ -43,6 +43,17 @@
 #include "sdp_api.h" // SDP_SUCCESS
 #include "utl.h" // utl_freebuf
 
+#if DECOMP_MATCH
+inline void bta_hh_co_open(UINT8 p1, UINT8 p2, UINT16 p3, UINT8 p4)
+{
+    ((void (*)(UINT8, UINT8, UINT16, UINT8))GKI_exception)(p1, p2, p3, p4);
+}
+inline void bta_hh_co_close(UINT8 p1, UINT8 p2)
+{
+    ((void (*)(UINT8, UINT8))GKI_exception)(p1, p2);
+}
+#endif
+
 static void bta_hh_sdp_cback(UINT16 result, UINT16 attr_mask,
                              tHID_DEV_SDP_INFO *sdp_rec);
 

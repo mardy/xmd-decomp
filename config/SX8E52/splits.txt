@@ -216,8 +216,13 @@ sdk/RVL_SDK/src/bte/btm_pm.c:
 	.data       start:0x8078B570 end:0x8078B5B0
 	.sdata2     start:0x807D63F8 end:0x807D6400
 
+sdk/RVL_SDK/src/bte/btm_sco.c:
+	.text       start:0x80315AD4 end:0x8031690C
+	.rodata     start:0x806EE150 end:0x806EE160
+	.data       start:0x8078B5B0 end:0x8078B8B0
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80315AD4 end:0x803334A0
+	.text       start:0x8031690C end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

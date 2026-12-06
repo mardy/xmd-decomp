@@ -201,8 +201,13 @@ sdk/RVL_SDK/src/bte/btm_devctl.c:
 sdk/RVL_SDK/src/bte/btm_discovery.c:
 	.text       start:0x80313220 end:0x80313350
 
+sdk/RVL_SDK/src/bte/btm_inq.c:
+	.text       start:0x80313350 end:0x80314DE4
+	.data       start:0x8078B360 end:0x8078B570
+	.sdata2     start:0x807D63F0 end:0x807D63F8
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80313350 end:0x803334A0
+	.text       start:0x80314DE4 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

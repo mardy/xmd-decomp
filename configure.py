@@ -409,7 +409,7 @@ config.libs = [
 
             Object(Matching, "sdk/RVL_SDK/src/bte/hcicmds.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
-            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_api.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_api.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/hidd_conn.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/hidd_mgmt.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/hidd_pm.c", mw_version = "GC/3.0a5"),

@@ -254,8 +254,11 @@ sdk/RVL_SDK/src/bte/hcicmds.c:
 	.text       start:0x8031BE3C end:0x8031E558
 	.rodata     start:0x806EE160 end:0x806EE170
 
+sdk/RVL_SDK/src/bte/hidd_api.c:
+	.text       start:0x8031E558 end:0x8031E5C0
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x8031E558 end:0x803334A0
+	.text       start:0x8031E5C0 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

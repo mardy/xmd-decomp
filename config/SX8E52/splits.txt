@@ -226,8 +226,16 @@ sdk/RVL_SDK/src/bte/btm_sec.c:
 	.data       start:0x8078B8B0 end:0x8078C2C0
 	.sdata2     start:0x807D6400 end:0x807D6408
 
+sdk/RVL_SDK/src/bte/btu_hcif.c:
+	.text       start:0x803198D0 end:0x8031AB2C
+	.data       start:0x8078C2C0 end:0x8078C350
+
+sdk/RVL_SDK/src/bte/btu_init.c:
+	.text       start:0x8031AB2C end:0x8031ABA4
+	.sdata2     start:0x807D6408 end:0x807D6410
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x803198D0 end:0x803334A0
+	.text       start:0x8031ABA4 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

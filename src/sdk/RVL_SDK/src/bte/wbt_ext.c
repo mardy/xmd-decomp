@@ -5,6 +5,7 @@
 #include <decomp.h> // ARRAY_LENGTH
 
 #include "data_types.h"
+#include "macros.h"
 
 #include "hcidefs.h" // LMP_COMPID_BROADCOM
 #include "sdpdefs.h"

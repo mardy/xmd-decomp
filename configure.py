@@ -401,7 +401,7 @@ config.libs = [
             Object(Equivalent, "sdk/RVL_SDK/src/bte/btu_hcif.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/btu_init.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
-            Object(Matching, "sdk/RVL_SDK/src/bte/wbt_ext.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/wbt_ext.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
             Object(Matching, "sdk/RVL_SDK/src/bte/gap_api.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/gap_conn.c", mw_version = "GC/3.0a5"),

@@ -234,8 +234,11 @@ sdk/RVL_SDK/src/bte/btu_init.c:
 	.text       start:0x8031AB2C end:0x8031ABA4
 	.sdata2     start:0x807D6408 end:0x807D6410
 
+sdk/RVL_SDK/src/bte/wbt_ext.c:
+	.text       start:0x8031ABA4 end:0x8031AC84
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x8031ABA4 end:0x803334A0
+	.text       start:0x8031AC84 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

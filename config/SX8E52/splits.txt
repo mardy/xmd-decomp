@@ -237,8 +237,21 @@ sdk/RVL_SDK/src/bte/btu_init.c:
 sdk/RVL_SDK/src/bte/wbt_ext.c:
 	.text       start:0x8031ABA4 end:0x8031AC84
 
+sdk/RVL_SDK/src/bte/gap_api.c:
+	.text       start:0x8031AC84 end:0x8031ACE4
+
+sdk/RVL_SDK/src/bte/gap_conn.c:
+	.text       start:0x8031ACE4 end:0x8031B820
+	.data       start:0x8078C350 end:0x8078C420
+	.sdata      start:0x807CD470 end:0x807CD478
+
+sdk/RVL_SDK/src/bte/gap_utils.c:
+	.text       start:0x8031B820 end:0x8031BE3C
+	.data       start:0x8078C420 end:0x8078C710
+	.bss        start:0x80847940 end:0x80847CF0
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x8031AC84 end:0x803334A0
+	.text       start:0x8031BE3C end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

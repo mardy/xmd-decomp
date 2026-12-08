@@ -279,8 +279,30 @@ sdk/RVL_SDK/src/bte/hidh_conn.c:
 	.rodata     start:0x806EE170 end:0x806EE198
 	.data       start:0x8078C878 end:0x8078CC60
 
+sdk/RVL_SDK/src/bte/l2c_api.c:
+	.text       start:0x80321884 end:0x8032244C
+	.data       start:0x8078CC60 end:0x8078D3F0
+
+sdk/RVL_SDK/src/bte/l2c_csm.c:
+	.text       start:0x8032244C end:0x80323928
+	.data       start:0x8078D3F0 end:0x8078DC28
+
+sdk/RVL_SDK/src/bte/l2c_link.c:
+	.text       start:0x80323928 end:0x80324AB4
+	.data       start:0x8078DC28 end:0x8078DE98
+
+sdk/RVL_SDK/src/bte/l2c_main.c:
+	.text       start:0x80324AB4 end:0x80325AE4
+	.data       start:0x8078DE98 end:0x8078E198
+	.bss        start:0x80848240 end:0x80848A28
+
+sdk/RVL_SDK/src/bte/l2c_utils.c:
+	.text       start:0x80325AE4 end:0x803279A8
+	.data       start:0x8078E198 end:0x8078E280
+	.sdata      start:0x807CD478 end:0x807CD488
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80321884 end:0x803334A0
+	.text       start:0x803279A8 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

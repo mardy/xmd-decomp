@@ -257,8 +257,30 @@ sdk/RVL_SDK/src/bte/hcicmds.c:
 sdk/RVL_SDK/src/bte/hidd_api.c:
 	.text       start:0x8031E558 end:0x8031E5C0
 
+sdk/RVL_SDK/src/bte/hidd_conn.c:
+	.text       start:0x8031E5C0 end:0x8031E680
+	.data       start:0x8078C710 end:0x8078C740
+
+sdk/RVL_SDK/src/bte/hidd_mgmt.c:
+	.text       start:0x8031E680 end:0x8031E748
+	.data       start:0x8078C740 end:0x8078C760
+	.bss        start:0x80847CF0 end:0x80847E38
+
+sdk/RVL_SDK/src/bte/hidd_pm.c:
+	.text       start:0x8031E748 end:0x8031EAC4
+
+sdk/RVL_SDK/src/bte/hidh_api.c:
+	.text       start:0x8031EAC4 end:0x8031F844
+	.data       start:0x8078C760 end:0x8078C878
+	.bss        start:0x80847E38 end:0x80848240
+
+sdk/RVL_SDK/src/bte/hidh_conn.c:
+	.text       start:0x8031F844 end:0x80321884
+	.rodata     start:0x806EE170 end:0x806EE198
+	.data       start:0x8078C878 end:0x8078CC60
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x8031E5C0 end:0x803334A0
+	.text       start:0x80321884 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

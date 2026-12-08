@@ -410,11 +410,11 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/bte/hcicmds.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
             Object(Matching, "sdk/RVL_SDK/src/bte/hidd_api.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_conn.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_mgmt.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_pm.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/hidh_api.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/hidh_conn.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_conn.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_mgmt.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidd_pm.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/hidh_api.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/hidh_conn.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
             Object(Matching, "sdk/RVL_SDK/src/bte/l2c_api.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/l2c_csm.c", mw_version = "GC/3.0a5"),

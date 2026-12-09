@@ -301,8 +301,19 @@ sdk/RVL_SDK/src/bte/l2c_utils.c:
 	.data       start:0x8078E198 end:0x8078E280
 	.sdata      start:0x807CD478 end:0x807CD488
 
+sdk/RVL_SDK/src/bte/port_api.c:
+	.text       start:0x803279A8 end:0x803279F8
+
+sdk/RVL_SDK/src/bte/port_rfc.c:
+	.text       start:0x803279F8 end:0x80328DF4
+	.data       start:0x8078E280 end:0x8078E5B0
+
+sdk/RVL_SDK/src/bte/port_utils.c:
+	.text       start:0x80328DF4 end:0x803293CC
+	.data       start:0x8078E5B0 end:0x8078E6F8
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x803279A8 end:0x803334A0
+	.text       start:0x803293CC end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

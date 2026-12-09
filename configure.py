@@ -427,11 +427,11 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/bte/port_utils.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
             Object(Equivalent, "sdk/RVL_SDK/src/bte/rfc_l2cap_if.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_mx_fsm.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_fsm.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_if.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_ts_frames.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_utils.c", mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/rfc_mx_fsm.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/rfc_port_fsm.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_if.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_ts_frames.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/rfc_utils.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
             Object(Matching, "sdk/RVL_SDK/src/bte/sdp_api.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/sdp_db.c", mw_version = "GC/3.0a5"),

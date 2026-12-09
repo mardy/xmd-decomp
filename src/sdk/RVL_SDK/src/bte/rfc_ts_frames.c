@@ -38,6 +38,12 @@
 #include "port_int.h"
 #include "rfcdefs.h"
 
+#ifdef DECOMP_MATCH
+inline void rfc_process_nsc(tRFC_MCB *p_mcb, MX_FRAME *p_frame) {
+    ((void (*)(tRFC_MCB *p_mcb, MX_FRAME *p_frame))GKI_exception)(p_mcb, p_frame);
+}
+#endif
+
 void rfc_send_sabme(tRFC_MCB *p_mcb, UINT8 dlci)
 {
 	BT_HDR *p_buf;

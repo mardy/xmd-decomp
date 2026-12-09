@@ -316,8 +316,30 @@ sdk/RVL_SDK/src/bte/rfc_l2cap_if.c:
 	.text       start:0x803293CC end:0x80329CFC
 	.data       start:0x8078E6F8 end:0x8078E838
 
+sdk/RVL_SDK/src/bte/rfc_mx_fsm.c:
+	.text       start:0x80329CFC end:0x8032A940
+	.data       start:0x8078E838 end:0x8078EAF0
+
+sdk/RVL_SDK/src/bte/rfc_port_fsm.c:
+	.text       start:0x8032A940 end:0x8032BADC
+	.data       start:0x8078EAF0 end:0x8078EE18
+
+sdk/RVL_SDK/src/bte/rfc_port_if.c:
+	.text       start:0x8032BADC end:0x8032C008
+	.bss        start:0x80848A28 end:0x80848E40
+
+sdk/RVL_SDK/src/bte/rfc_ts_frames.c:
+	.text       start:0x8032C008 end:0x8032D650
+	.data       start:0x8078EE18 end:0x8078EEF0
+	.sdata      start:0x807CD488 end:0x807CD498
+
+sdk/RVL_SDK/src/bte/rfc_utils.c:
+	.text       start:0x8032D650 end:0x8032DE30
+	.rodata     start:0x806EE198 end:0x806EE298
+	.data       start:0x8078EEF0 end:0x8078EF80
+
 sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x80329CFC end:0x803334A0
+	.text       start:0x8032DE30 end:0x803334A0
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

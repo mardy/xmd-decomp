@@ -433,12 +433,12 @@ config.libs = [
             Object(Matching, "sdk/RVL_SDK/src/bte/rfc_ts_frames.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Equivalent, "sdk/RVL_SDK/src/bte/rfc_utils.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
-            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_api.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_db.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_discovery.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_main.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_server.c", mw_version = "GC/3.0a5"),
-            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_utils.c", mw_version = "GC/3.0a5"),
+            Object(Matching, "sdk/RVL_SDK/src/bte/sdp_api.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/sdp_db.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/sdp_discovery.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/sdp_main.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/sdp_server.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/sdp_utils.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
         ]
     },
 ]

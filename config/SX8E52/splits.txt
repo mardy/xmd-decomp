@@ -338,8 +338,31 @@ sdk/RVL_SDK/src/bte/rfc_utils.c:
 	.rodata     start:0x806EE198 end:0x806EE298
 	.data       start:0x8078EEF0 end:0x8078EF80
 
-sdk/RVL_SDK/src/wpad/WPAD-todo1.c:
-	.text       start:0x8032DE30 end:0x803334A0
+sdk/RVL_SDK/src/bte/sdp_api.c:
+	.text       start:0x8032DE30 end:0x8032EC98
+	.data       start:0x8078EF80 end:0x8078EFD0
+
+sdk/RVL_SDK/src/bte/sdp_db.c:
+	.text       start:0x8032EC98 end:0x8032F964
+	.data       start:0x8078EFD0 end:0x8078F068
+
+sdk/RVL_SDK/src/bte/sdp_discovery.c:
+	.text       start:0x8032F964 end:0x80330BDC
+	.data       start:0x8078F068 end:0x8078F1C8
+
+sdk/RVL_SDK/src/bte/sdp_main.c:
+	.text       start:0x80330BDC end:0x80331748
+	.data       start:0x8078F1C8 end:0x8078F528
+	.bss        start:0x80848E40 end:0x8084D478
+
+sdk/RVL_SDK/src/bte/sdp_server.c:
+	.text       start:0x80331748 end:0x80332458
+	.data       start:0x8078F528 end:0x8078F568
+
+sdk/RVL_SDK/src/bte/sdp_utils.c:
+	.text       start:0x80332458 end:0x803334A0
+	.rodata     start:0x806EE298 end:0x806EE2A8
+	.data       start:0x8078F568 end:0x8078F660
 
 sdk/RVL_SDK/src/kpad/KPAD.c:
 	.text       start:0x803334A0 end:0x80338400

@@ -426,7 +426,7 @@ config.libs = [
             Object(Equivalent, "sdk/RVL_SDK/src/bte/port_rfc.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/port_utils.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
 
-            Object(Matching, "sdk/RVL_SDK/src/bte/rfc_l2cap_if.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
+            Object(Equivalent, "sdk/RVL_SDK/src/bte/rfc_l2cap_if.c", cflags=cflags_sdk_bte_noalign, mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/rfc_mx_fsm.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_fsm.c", mw_version = "GC/3.0a5"),
             Object(Matching, "sdk/RVL_SDK/src/bte/rfc_port_if.c", mw_version = "GC/3.0a5"),

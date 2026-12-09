@@ -59,7 +59,11 @@ void rfcomm_l2cap_if_init(void)
 	p_l2c->pL2CA_ConfigCfm_Cb			= &RFCOMM_ConfigCnf;
 	p_l2c->pL2CA_DisconnectInd_Cb		= &RFCOMM_DisconnectInd;
 	p_l2c->pL2CA_DisconnectCfm_Cb		= NULL;
+#ifdef DECOMP_MATCH
+	p_l2c->pL2CA_QoSViolationInd_Cb		= (void*)&GKI_exception;
+#else
 	p_l2c->pL2CA_QoSViolationInd_Cb		= &RFCOMM_QoSViolationInd;
+#endif
 	p_l2c->pL2CA_DataInd_Cb				= &RFCOMM_BufDataInd;
 	p_l2c->pL2CA_CongestionStatus_Cb	= &RFCOMM_CongestionStatusInd;
 
